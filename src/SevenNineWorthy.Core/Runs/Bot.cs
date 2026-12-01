@@ -8,6 +8,7 @@ namespace SevenNineWorthy.Core
     public class Bot
     {
         public int Health { get; private set; }
+        public int MaxHealth {get; }
         public int Battery { get; private set; }
         public List<Ability> Abilities { get; }
 
@@ -17,6 +18,7 @@ namespace SevenNineWorthy.Core
         public Bot(int health, int battery, IEnumerable<Ability> abilities)
         {
             Health = health;
+            MaxHealth = health;
             Battery = battery;
             Abilities = new List<Ability>(abilities);
         }
@@ -25,10 +27,10 @@ namespace SevenNineWorthy.Core
         public bool IsOperational => Health > 0 && Battery > 0;
 
         /// <summary>Spends the ability's energy cost and returns the damage dealt.</summary>
-        public int UseAbility(Ability ability)
+        public string UseAbility(Ability ability, Enemy target)
         {
             SpendBattery(ability.EnergyCost);
-            return ability.Power;
+            return ability.Use(this, target);
         }
 
         /// <summary>
@@ -39,5 +41,15 @@ namespace SevenNineWorthy.Core
         public void SpendBattery(int amount) => Battery = Math.Max(0, Battery - amount);
 
         public void TakeDamage(int amount) => Health = Math.Max(0, Health - amount);
+
+        /// <summary>
+        /// Restores health, up to a maximum of MaxHealth. Returns how much was actually restored.
+        /// </summary>
+        public int Repair(int amount)
+        {
+            int before = Health;
+            Health = Math.Min(MaxHealth, Health + amount);
+            return Health - before;
+        }
     }
 }

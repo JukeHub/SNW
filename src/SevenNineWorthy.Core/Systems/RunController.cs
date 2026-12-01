@@ -101,20 +101,21 @@ namespace SevenNineWorthy.Core
             zone.Items.Clear();
         }
 
-        /// <summary>One exchange of blows.</summary>
+        /// <summary>One exchange. Bot uses ability, surviving enemy attacks.</summary>
         private void Fight(Bot bot, Enemy enemy, Ability ability)
         {
-            int dealt = bot.UseAbility(ability);
-            enemy.TakeDamage(dealt);
+            string result = bot.UseAbility(ability, enemy);
             if (enemy.IsDefeated)
             {
-                _view.ShowText($"{ability.Name} hits for {dealt}. {enemy.Name} goes still.");
+                _view.ShowText($"{result}. {enemy.Name} goes still.");
                 return;
             }
 
-            int taken = enemy.Attack();
+            int taken = enemy.Retaliate();
             bot.TakeDamage(taken);
-            _view.ShowText($"{ability.Name} hits for {dealt}. {enemy.Name} ({enemy.Health} HP left) hits back for {taken}.");
+            _view.ShowText(taken == 0 
+                ? $"{result}. {enemy.Name} ({enemy.Health} HP left) doesn't strike back."
+                : $"{result}. {enemy.Name} ({enemy.Health} HP left) hits back for {taken}.");
         }
 
         private void Help(Bot bot, Zone zone, Survivor survivor, Orbiter orbiter)

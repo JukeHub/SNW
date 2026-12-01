@@ -1,6 +1,6 @@
 # Object Oriented Programming - Writeup 1 - Transfering Items and Patters
 
-Part of a writeup series showcasing changes/fixes that better implement object oriented programming.
+Part of a writeup series showcasing changes/fixes that better implement object oriented programming in Seven Nine Worthy.
 
 ## What feature was changed
 
