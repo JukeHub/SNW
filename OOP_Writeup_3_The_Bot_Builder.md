@@ -34,9 +34,9 @@ Before, the game only used one kind of bot. There was no user choice, and the or
 
 1. This commit adds three ways to override a single parent class, one per subclass. In writeup 1, we made a virtual class that was only overriden once. This time we have a virtual class and three ways to show how override works.
 
-   `ScoutBot.MoveCost` replaces the parent's formula with a new formula.
-   `HaulerBot.TransferCost` extends `base.Transfercost(cost)` and then just halves the total.
-   `MedicBot.AfterHelping` add a whole new feature altogether.
+- `ScoutBot.MoveCost` replaces the parent's formula with a new formula.
+- `HaulerBot.TransferCost` extends `base.Transfercost(cost)` and then just halves the total.
+- `MedicBot.AfterHelping` add a whole new feature altogether.
 
 2. `Bot` is a concrete class, as opposed to writeup 2's abstract `Ability` class. `Bot` has an entirely usable default class (the original form of the bot, now refered to as `"type": "bot"` in `chassis.jason`), while `Ability` couldn't exist without first being overriden. This new version asks whether the parent class will be the shape used in a run, or will it be a shared shape for one of the subclasses?
 
