@@ -6,6 +6,18 @@ Part of a writeup series showcasing changes/fixes that better implement object o
 
 This feature made bots and their differing frames defined by data, able to be copied off that data, and choosable by the player. Each frame has different benefits and changes how runs are played. Cheaper moving, cheaper transfer and self healing for helping survivors. a bot now is just a base class, and extensions / modifications of that base bot modifies gameplay overall. So bots are no longer single, fixed things. They're choosable.
 
+Files added/changed:
+
+- OOP_Writeup_3_The_Bot_Builder
+- data/balance.json
+- data/chassis.json
+- src/SevenNineWorthy.Core/Content/BalanceConfig.cs
+- src/SevenNineWorthy.Core/Content/GameData.cs
+- src/SevenNineWorthy.Core/Persistent/Orbiter.cs
+- src/SevenNineWorthy.Core/Runs/Bot.cs
+- src/SevenNineWorthy.Core/Systems/GameEngine.cs
+- src/SevenNineWorthy.Core/Systems/RunController.cs
+
 `Bot.cs` does two things now. It describes the bot sent to the surface on the current run, and that description is loaded by `Bot.cs` from `chassis.json`. It now has two new variables: `Name` and `Description`. `[JsonProperty]` was added to existing variables `Health`, `Battery`, and `Abilities` so they cna be loaded from `chassis.json`. `Build()` now clones one of several bot definitions from `chassis.json` rather than creating a stadard bot like before. `MoveCost` and `TransferCost` became `virtual` and can now be overriden by varying new bot frames.
 
 `ScoutBot` - overrides `Movecost`, cutting moving costs by half.
