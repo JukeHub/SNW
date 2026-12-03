@@ -47,14 +47,12 @@ namespace SevenNineWorthy.Core
         }
 
         /// <summary>Prints a bot and sends it down. Returns null (and changes nothing) if materials don't cover the bot.</summary>
-        public Run StartRun(GameData data, BalanceConfig balance, int seed)
+        public Run StartRun(Bot chassis, GameData data, BalanceConfig balance, int seed)
         {
             if (Materials.Quantity < balance.Printing.BotMaterialCost) return null;
 
             Materials.Quantity -= balance.Printing.BotMaterialCost;
-            var bot = new Bot(balance.StartingBot.Health + BotHealthBonus,
-                              balance.StartingBot.Battery + ComfortLevel,
-                              balance.StartingBot.Abilities);
+            var bot = chassis.Build(BotHealthBonus, ComfortLevel);
 
             // Each launch uses up one turn of every effect. An expired effect takes its comfort with it.
             foreach (var effect in Effects)

@@ -83,8 +83,11 @@ namespace SevenNineWorthy.Core
 
         private void Launch()
         {
+            var chassis = Prompt.ChooseFrom(_view, _input, $"Print which bot? ({_balance.Printing.BotMaterialCost} materials)", _data.Chassis, b => b.Describe());
+            if (chassis == null) return;
+
             int seed = _fixedSeed ?? Environment.TickCount;
-            var run = _orbiter.StartRun(_data, _balance, seed);
+            var run = _orbiter.StartRun(chassis, _data, _balance, seed);
             if (run == null)
             {
                 _view.ShowText($"Not enough materials to print a bot (need {_balance.Printing.BotMaterialCost}).");

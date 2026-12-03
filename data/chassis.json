@@ -1,0 +1,93 @@
+[
+  {
+    "type": "bot",
+    "name": "Standard Frame",
+    "description": "The bot printer's default. Nothing fancy. Nothing missin.",
+    "health": 20,
+    "battery": 30,
+    "abilities": [
+      {
+        "type": "strike",
+        "name": "Manipulator Strike",
+        "energyCost": 2,
+        "power": 4
+      },
+      {
+        "type": "stun",
+        "name": "Signal Jammer",
+        "energyCost": 4,
+        "turns": 2
+      },
+      {
+        "type": "repair",
+        "name": "Field repair",
+        "energyCost": 5,
+        "amount": 6
+      }
+    ]
+  },
+  {
+    "type": "scoutBot",
+    "name": "Scout Frame",
+    "description": "Light and quick. Moving between zones costs half.",
+    "health": 14,
+    "battery": 30,
+    "abilities": [
+      {
+        "type": "strike",
+        "name": "Manipulator Strike",
+        "energyCost": 2,
+        "power": 4
+      },
+      {
+        "type": "stun",
+        "name": "Signal Jammer",
+        "energyCost": 4,
+        "turns": 2
+      }
+    ]
+  },
+  {
+    "type": "haulerBot",
+    "name": "Hauler Frame",
+    "description": "A cargo bay on legs. Sending loot home costs half.",
+    "health": 24,
+    "battery": 26,
+    "abilities": [
+      {
+        "type": "strike",
+        "name": "Manipulator Strike",
+        "energyCost": 2,
+        "power": 4
+      },
+      {
+        "type": "repair",
+        "name": "Field repair",
+        "energyCost": 5,
+        "amount": 6
+      }
+    ]
+  },
+  {
+    "type": "medicBot",
+    "name": "Medic Frame",
+    "description": "Built for the people still on Earth. A survivor it helps patches it up in return.",
+    "health": 18,
+    "battery": 26,
+    "selfRepair": 4,
+    "abilities": [
+      {
+        "type": "strike",
+        "name": "Manipulator Strike",
+        "energyCost": 2,
+        "power": 4
+      },
+      {
+        "type": "repair",
+        "name": "Field repair",
+        "energyCost": 5,
+        "amount": 6
+      }
+    ]
+  }
+]

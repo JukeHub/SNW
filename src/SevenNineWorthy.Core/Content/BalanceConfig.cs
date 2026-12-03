@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using Newtonsoft.Json;
 
 namespace SevenNineWorthy.Core
@@ -9,33 +8,18 @@ namespace SevenNineWorthy.Core
     public class BalanceConfig
     {
         public StartingOrbiterSettings StartingOrbiter { get; set; }
-        public StartingBotSettings StartingBot { get; set; }
         public PrintingSettings Printing { get; set; }
         public BatteryCosts Battery { get; set; }
         public ComfortSettings Comfort { get; set; }
         public BossSettings Boss { get; set; }
 
-        public static BalanceConfig Load(string path)
-        {
-            var balance = JsonFile.Read<BalanceConfig>(path);
-            if (balance.StartingBot.Abilities.Count == 0)
-                throw new GameDataException("balance.json: startingBot needs at least one ability");
-            return balance;
-        }
+        public static BalanceConfig Load(string path) => JsonFile.Read<BalanceConfig>(path);
 
         [JsonObject(ItemRequired = Required.Always)]
         public class StartingOrbiterSettings
         {
             public string Name { get; set; }
             public int Materials { get; set; }
-        }
-
-        [JsonObject(ItemRequired = Required.Always)]
-        public class StartingBotSettings
-        {
-            public int Health { get; set; }
-            public int Battery { get; set; }
-            public List<Ability> Abilities { get; set; }
         }
 
         [JsonObject(ItemRequired = Required.Always)]

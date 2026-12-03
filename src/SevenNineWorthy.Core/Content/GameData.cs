@@ -23,12 +23,16 @@ namespace SevenNineWorthy.Core
         /// <summary>The media collection a brand-new orbiter starts with.</summary>
         public IReadOnlyList<MediaItem> StartingMedia { get; }
 
+        /// <summary>Every bot frame the orbiter can print. Each is a definition. Build() makes the bot that goes down.</summary>
+        public IReadOnlyList<Bot> Chassis { get; }
+
         private GameData(List<ZoneTemplate> zones, List<Enemy> enemies, List<Pattern> patterns,
-                         List<Upgrade> upgrades, List<MediaItem> startingMedia)
+                         List<Upgrade> upgrades, List<MediaItem> startingMedia, List<Bot> chassis)
         {
             Zones = zones;
             Upgrades = upgrades;
             StartingMedia = startingMedia;
+            Chassis = chassis;
 
             // enemies.json holds both kinds; a "type": "boss" entry was loaded as a Boss.
             var bosses = enemies.OfType<Boss>().ToList();
@@ -37,6 +41,7 @@ namespace SevenNineWorthy.Core
             Patterns = ByName(patterns, p => p.Name, "patterns.json");
             ByName(upgrades, u => u.Name, "upgrades.json");
             ByName(startingMedia, m => m.Title, "starting_media.json");
+            ByName(chassis, b => b.Name, "chassis.json");
             Validate();
         }
 
@@ -47,7 +52,8 @@ namespace SevenNineWorthy.Core
                 JsonFile.Read<List<Enemy>>(Path.Combine(dataDirectory, "enemies.json")),
                 JsonFile.Read<List<Pattern>>(Path.Combine(dataDirectory, "patterns.json")),
                 JsonFile.Read<List<Upgrade>>(Path.Combine(dataDirectory, "upgrades.json")),
-                JsonFile.Read<List<MediaItem>>(Path.Combine(dataDirectory, "starting_media.json")));
+                JsonFile.Read<List<MediaItem>>(Path.Combine(dataDirectory, "starting_media.json")),
+                JsonFile.Read<List<Bot>>(Path.Combine(dataDirectory, "chassis.json")));
         }
 
         private static Dictionary<string, T> ByName<T>(List<T> items, System.Func<T, string> name, string file)
@@ -67,6 +73,11 @@ namespace SevenNineWorthy.Core
         {
             if (Zones.Count == 0)
                 throw new GameDataException("zones.json must define at least one zone");
+
+            if (Chassis.Count == 0)
+                throw new GameDataException("chassis.json must define at least one bot");
+            foreach (var bot in Chassis.Where(b => b.Abilities.Count == 0))
+                throw new GameDataException($"chassis.json: '{bot.Name}' needs at least one ability.");
 
             foreach (var zone in Zones)
             {

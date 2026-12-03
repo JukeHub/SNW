@@ -30,7 +30,7 @@ namespace SevenNineWorthy.Core
 
             while (!run.IsOver)
             {
-                _view.ShowText($"Zone {run.ZoneIndex} | Bot: {bot.Health} HP, {bot.Battery} battery | Carrying: {(bot.Items.Count == 0 ? "nothing" : Plural(bot.Items.Count, "item"))}");
+                _view.ShowText($"Zone {run.ZoneIndex} | {bot.Name}: {bot.Health}/{bot.MaxHealth} HP, {bot.Battery} battery | Carrying: {(bot.Items.Count == 0 ? "nothing" : Plural(bot.Items.Count, "item"))}");
 
                 var actions = AvailableActions(run, orbiter);
                 var options = actions.Select(a => a.Option).ToList();
@@ -84,9 +84,10 @@ namespace SevenNineWorthy.Core
             if (bot.Items.Count > 0)
                 Offer("Transfer loot to the orbiter", bot.TransferCost(_cost), () => Transfer(bot, orbiter));
 
-            Offer("Move to a new zone", _cost.MovePerZone, () =>
+            int moveCost = bot.MoveCost(_cost);
+            Offer("Move to a new zone", moveCost, () =>
             {
-                bot.SpendBattery(_cost.MovePerZone);
+                bot.SpendBattery(moveCost);
                 _view.ShowText(DescribeZone(run.AdvanceZone()));
             });
 
@@ -125,6 +126,8 @@ namespace SevenNineWorthy.Core
             orbiter.AddContact(survivor, zone);
             _view.ShowText($"The bot stays a while with {survivor.Name}: hauling, patching, mostly listening. " +
                            "Their name goes into the orbiter's contacts.");
+            string extra = bot.AfterHelping();
+            if (extra != null) _view.ShowText(extra);
         }
 
         private void Transfer(Bot bot, Orbiter orbiter)
