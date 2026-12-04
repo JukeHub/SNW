@@ -4,20 +4,21 @@
     "description": "Rows of houses stand knee-deep in still, brown water. Mailboxes break the surface like grave markers. Something moves behind a curtain that hasn't been drawn in years.",
     "minMaterials": 2,
     "maxMaterials": 6,
-    "enemyPool": [
-      "Rusted Scavenger Drone",
-      "Feral Street Sweeper"
-    ],
-    "bossPool": [
-      "The Archivist"
-    ],
-    "patternPool": [
-      "Field Guide to Birds Pattern"
-    ],
+    "enemyPool": ["Rusted Scavenger Drone", "Feral Street Sweeper"],
+    "bossPool": ["The Archivist"],
+    "patternPool": ["Field Guide to Birds Pattern"],
     "survivors": [
       {
         "name": "Mara",
         "need": "Tends a rooftop garden above the waterline, and needs the rain barrels hauled up before the dry weeks. Mostly she wants to know whether the stars still look the same from up there."
+      }
+    ],
+    "hazards": [
+      {
+        "type": "roughTerrain",
+        "name": "Floodwater",
+        "description": "Knee deep and full of things to get caught on. Leaving takes longer.",
+        "extraMoveCost": 2
       }
     ]
   },
@@ -26,20 +27,21 @@
     "description": "A warehouse of dead machines, aisle after aisle, their lights long out. The air is dry and cold. Your footsteps are the loudest thing that has happened here in a decade.",
     "minMaterials": 3,
     "maxMaterials": 7,
-    "enemyPool": [
-      "Rusted Scavenger Drone",
-      "Signal Wraith"
-    ],
-    "bossPool": [
-      "The Archivist"
-    ],
-    "patternPool": [
-      "Ambient Album Pattern"
-    ],
+    "enemyPool": ["Rusted Scavenger Drone", "Signal Wraith"],
+    "bossPool": ["The Archivist"],
+    "patternPool": ["Ambient Album Pattern"],
     "survivors": [
       {
         "name": "Theo and the kids",
         "need": "Living off the farm's last working generator. It needs a patch Theo can't reach, and three children need to go on believing the power will hold."
+      }
+    ],
+    "hazards": [
+      {
+        "type": "batteryDrain",
+        "name": "Static Field",
+        "description": "The dead racks still hold a charge, and it leaches into anything that walks past.",
+        "amount": 1
       }
     ]
   },
@@ -48,20 +50,21 @@
     "description": "A train station swallowed by green. Vines climb the departure boards; a tree has grown straight up through platform four. Birdsong, of all things. Actual birdsong.",
     "minMaterials": 2,
     "maxMaterials": 8,
-    "enemyPool": [
-      "Feral Street Sweeper",
-      "Signal Wraith"
-    ],
-    "bossPool": [
-      "Choir of Lights"
-    ],
-    "patternPool": [
-      "Old Film Reel Pattern"
-    ],
+    "enemyPool": ["Feral Street Sweeper", "Signal Wraith"],
+    "bossPool": ["Choir of Lights"],
+    "patternPool": ["Old Film Reel Pattern"],
     "survivors": [
       {
         "name": "The Dock Radio Operator",
         "need": "An old woman broadcasting a list of names on loop, and where to find her. Her antenna is down. She needs it raised, and she needs something to answer."
+      }
+    ],
+    "hazards": [
+      {
+        "type": "corrosion",
+        "name": "Spore Haze",
+        "description": "Something in the green is eating at the bot's seals.",
+        "damage": 1
       }
     ]
   }

@@ -18,6 +18,9 @@ namespace SevenNineWorthy.Core
         public List<string> BossPool { get; set; }
         public List<string> PatternPool { get; set; }
         public List<Survivor> Survivors { get; set; }
+        
+        /// <summary> Hazards every visit to this zone has. Empty for a safe zone. </summary>
+        public List<Hazard> Hazards { get; set; }
 
         /// <summary>Rolls what is in the zone this visit. <paramref name="zoneIndex"/> is how deep into the run it is (0 = first).</summary>
         public Zone Build(GameData data, BalanceConfig.BossSettings boss, int zoneIndex, Random rng)
@@ -37,6 +40,8 @@ namespace SevenNineWorthy.Core
 
             var survivor = Pick(Survivors, rng);
             if (survivor != null) zone.Survivors.Add(survivor);
+
+            zone.Hazards.AddRange(Hazards);
 
             return zone;
         }

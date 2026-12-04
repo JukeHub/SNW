@@ -3,8 +3,8 @@
     "type": "bot",
     "name": "Standard Frame",
     "description": "The bot printer's default. Nothing fancy. Nothing missin.",
-    "health": 20,
-    "battery": 30,
+    "health": 80,
+    "battery": 90,
     "abilities": [
       {
         "type": "strike",
@@ -30,8 +30,8 @@
     "type": "scoutBot",
     "name": "Scout Frame",
     "description": "Light and quick. Moving between zones costs half.",
-    "health": 14,
-    "battery": 30,
+    "health": 50,
+    "battery": 130,
     "abilities": [
       {
         "type": "strike",
@@ -51,8 +51,8 @@
     "type": "haulerBot",
     "name": "Hauler Frame",
     "description": "A cargo bay on legs. Sending loot home costs half.",
-    "health": 24,
-    "battery": 26,
+    "health": 70,
+    "battery": 90,
     "abilities": [
       {
         "type": "strike",
@@ -72,8 +72,8 @@
     "type": "medicBot",
     "name": "Medic Frame",
     "description": "Built for the people still on Earth. A survivor it helps patches it up in return.",
-    "health": 18,
-    "battery": 26,
+    "health": 60,
+    "battery": 120,
     "selfRepair": 4,
     "abilities": [
       {

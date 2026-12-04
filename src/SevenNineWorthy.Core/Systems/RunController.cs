@@ -34,11 +34,24 @@ namespace SevenNineWorthy.Core
 
                 var actions = AvailableActions(run, orbiter);
                 var options = actions.Select(a => a.Option).ToList();
+                options.Add(new MenuOption('I', "Check inventory (free)"));
                 options.Add(new MenuOption('S', "Self destruct (ends the run; anything not transferred is lost)"));
 
                 char choice = Prompt.Choose(_view, _input, "What does the bot do?", options);
+
+                // Looking costs no time: no hazards fire, and the bot can't have stopped working.
+                if (choice == 'I')
+                {
+                    _view.ShowText(DescribeInventory(bot));
+                    continue;
+                }
                 if (choice != 'S')
                     actions.First(a => a.Option.Key == choice).Perform();
+
+                    // Whatever the zone is like keeps working on the bot after each thing it does.
+                    if (bot.IsOperational)
+                        foreach (var line in run.Zones.Last().ApplyHazards(bot))
+                            _view.ShowText(line);
 
                 // "Bot operational?" No, or the player chose to self destruct: the run ends, the same way either way.
                 if (choice == 'S' || !bot.IsOperational)
@@ -84,7 +97,7 @@ namespace SevenNineWorthy.Core
             if (bot.Items.Count > 0)
                 Offer("Transfer loot to the orbiter", bot.TransferCost(_cost), () => Transfer(bot, orbiter));
 
-            int moveCost = bot.MoveCost(_cost);
+            int moveCost = zone.MoveCost(bot, _cost);
             Offer("Move to a new zone", moveCost, () =>
             {
                 bot.SpendBattery(moveCost);
@@ -144,10 +157,21 @@ namespace SevenNineWorthy.Core
             var lines = new List<string> { $"== {zone.Name} ==", zone.Description };
             lines.AddRange(zone.Enemies.Select(e => $"Hostile: {e.Name} ({e.Health} HP). {e.Description}"));
             lines.AddRange(zone.Survivors.Select(s => $"Survivor: {s.Name}. {s.Need}"));
+            lines.AddRange(zone.Hazards.Select(h => $"Hazard: {h.Name}. {h.Description}"));
             return string.Join("\n", lines);
         }
 
         private static string DescribeAll(List<Item> items) => string.Join("\n", items.Select(i => "- " + i.Describe()));
+
+        /// <summary>What the bot is carrying, how each thing would travel home, and what sending it all would cost.</summary>
+        private string DescribeInventory(Bot bot)
+        {
+            if (bot.Items.Count == 0)
+                return "The bot's cargo bay is empty.";
+
+            return $"Cargo ({Plural(bot.Items.Count, "item")}, {bot.TransferCost(_cost)} battery to send home):\n" +
+                   string.Join("\n", bot.Items.Select(i => $"- {i.Describe()} (by {i.TransferRoute()})"));
+        }
 
         private static string Plural(int count, string noun) => $"{count} {noun}{(count == 1 ? "" : "s")}";
     }
