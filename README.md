@@ -4,12 +4,19 @@ A text-based roguelite crawler with a cozy-apocalypse theme.
 
 ## Final Project intent
 
-My aim was to use this project to **1.** create a simple, terminal-based game in C#, **2.** use that process to expand on my knowledge of C, C++ and Java to learn C#, and **3.** determine whether AI can be used as a meaningful way to actually learn to code.
+My aim was to use this project to:
+
+- **1.** create a simple, terminal-based game in C#
+- **2.** use that process to expand on my knowledge of C, C++ and Java to learn C#, and
+- **3.** determine whether AI can be used as a meaningful way to actually learn to code.
 
 To begin, I used Claude AI to create a rough draft of Seven Nine Worthy. My plan was to expand on that draft with hand-written, object-oriented feature additions while consulting with AI about questions and asking for clarification/explanation, and then documenting these updates with feature writeups that explain what was done, how the code worked before, and how the change relates to object-oriented programming.
 
 Project AI workflow then maps as:
-_Full AI use (base draft) -> AI-assisted code written by hand (OOP feature implementation) -> fully human study, breakdown, and analysis (feature writeups)._
+
+- _Full AI use (base draft) ->_
+- _AI-assisted code written by hand (OOP feature implementation) ->_
+- _fully human study, breakdown, and analysis (feature writeups)._
 
 ## How I worked through this final project.
 
@@ -24,7 +31,7 @@ At this stage I was done letting Claude write any of SNW's code. My intent was t
 - OOP Feature #3: Creating a `Bot` builder and adding different bot frames.
 - OOP Feature #4: Adding `Hazard` features to zones that effect bots.
 
-After familiarizing myself with the [C# Learning Guide](C#_A_Learning_Guide.md), Claude developed for me using Object-Oriented Design as a tentpole and against the first draft of SNW, I took to implement the above features. Through each feature implementation, Claude acted as a tutor and answered my questions about C# context, syntax, and convention.
+After familiarizing myself with the [C# Learning Guide](C%23_A_Learning_Guide.md), Claude developed for me using Object-Oriented Design as a tentpole and against the first draft of SNW, I took to implement the above features. Through each feature implementation, Claude acted as a tutor and answered my questions about C# context, syntax, and convention.
 
 My intent was to self teach C# with Claude AI as support. My intent was **not** to copy paste code. All code for features 1-4 were hand written, by me. After implementing each feature, I would write up what we did and what I learned in an attempt to deepen my understanding of the C# code I just wrote, and the object-orientation they added to the game. Those feature writeups are linked below:
 
