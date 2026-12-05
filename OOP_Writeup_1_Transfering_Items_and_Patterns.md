@@ -1,10 +1,10 @@
-# Object Oriented Programming - Writeup 1 - Transfering Items and Patters
+# Object Oriented Programming - Writeup 1 - Transferring Items and Patterns
 
 Part of a writeup series showcasing changes/fixes that better implement object oriented programming in Seven Nine Worthy.
 
 ## What feature was changed
 
-This update introduced a per-item cost wirh regards to sending items back up to the orbiter, and a difference in cost whether it was a phyisical item (3 batter) or a digital pattern (1 battery.)
+This update introduced a per-item cost with regards to sending items back up to the orbiter, and a difference in cost whether it was a physical item (3 batter) or a digital pattern (1 battery.)
 
 Files changed:
 
@@ -16,11 +16,11 @@ Files changed:
 - src/SevenNineWorthy.Core/Runs/Bot.cs
 - src/SevenNineWorthy.Core/Systems/RunController.cs
 
-First thing adjusted represented data, and no logic. `balance.json` and `BatteryCosts` in `BalanceConfig.xs` changed `transfer` and it's value of 4 into `transmit` (1) and `launchPod` (3). They total the same if both are sent, but you're no longer spending 4 battery if only a pattern is sent.
+First thing adjusted represented data, and no logic. `balance.json` and `BatteryCosts` in `BalanceConfig.xs` changed `transfer` and its value of 4 into `transmit` (1) and `launchPod` (3). They total the same if both are sent, but you're no longer spending 4 battery if only a pattern is sent.
 
 `Pattern.cs` then overrides both to return the cost of 1 and the word "signal", which identifies a pattern that can be transmitted more cheaply. `Material`, `Book`, `Music` and `Movie` aren't changed, and thus keep the default transfer value of 3. So depending on the object, the transfer value is set accordingly.
 
-Then, `Bot.cs` gets a new method (`TransferCost`) that sums everthing being transfered to properly determine much battery is required for varying objects. `RunController.cs` was then changed to call that dynamic total instead of the original flat cost. Once to price out the menu option, and another time to spend the actual battery accordingly. Then, a transfer report is printed so the player can view how things were sent to the oribiter.
+Then, `Bot.cs` gets a new method (`TransferCost`) that sums everything being transferred to properly determine much battery is required for varying objects. `RunController.cs` was then changed to call that dynamic total instead of the original flat cost. Once to price out the menu option, and another time to spend the actual battery accordingly. Then, a transfer report is printed so the player can view how things were sent to the orbiter.
 
 ## How it worked before
 

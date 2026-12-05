@@ -35,7 +35,7 @@ After familiarizing myself with the [C# Learning Guide](C%23_A_Learning_Guide.md
 
 My intent was to self teach C# with Claude AI as support. My intent was **not** to copy paste code. All code for features 1-4 were hand written, by me. After implementing each feature, I would write up what we did and what I learned in an attempt to deepen my understanding of the C# code I just wrote, and the object-orientation they added to the game. Those feature writeups are linked below:
 
-- [OOP Writeup 1 - Transfering Items and Patterns](OOP_Writeup_1_Transfering_Items_and_Patterns.md)
+- [OOP Writeup 1 - Transferring Items and Patterns](OOP_Writeup_1_Transfering_Items_and_Patterns.md)
 - [OOP Writeup 2 - Ability Changes](OOP_Writeup_2_Ability_changes.md)
 - [OOP Writeup 3 - The Bot Builder](OOP_Writeup_3_The_Bot_Builder.md)
 - [OOP Writeup 4 - Hazard Zones](OOP_Writeup_4_Hazard_Zones.md)
@@ -44,7 +44,7 @@ There's a lot about C# that's very similar to C, C++ and Java. However, there ar
 
 ## My observations through development
 
-In short, this whole final project was a wonderful way to learn how to code in C# without having an actual class, and while having a sort of AI tutor on my side. However, I believe learning C# (or any language) this way **requires** a desire to learn and a strong foundation in self growth. If I can't code without AI, and I can't always have AI ... what's the point? An interesting [study from 2024](https://arxiv.org/abs/2409.09047) I was told about pitted desire to learn against increased understanding, and I think there's something to this. For students who actually want to learn, this is a fantastic tool. But for those who simply want answers to copy/paste, AI is undeniably a huge detriment.
+In short, this whole final project was a wonderful way to learn how to code in C# without having an actual class, and while having a sort of AI tutor on my side. However, I believe learning C# (or any language) this way **requires** a desire to learn and a strong foundation in self growth. If I can't code without AI, and I can't always have AI ... what's the point? Someone had told me about an interesting [study from 2024](https://arxiv.org/abs/2409.09047) that pitted desire to learn against increased understanding, and I think there's something to this. For students who actually want to learn, this is a fantastic tool. But for those who simply want answers to copy/paste, AI is undeniably a huge detriment.
 
 I feel like I also deepened my knowledge of implementation code through an object oriented lens. But that's already a topic that UNCC has done a consistent job of threading through most of my courses already, especially at this late stage of acquiring my degree.
 
